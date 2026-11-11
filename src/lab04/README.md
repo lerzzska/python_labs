@@ -57,13 +57,13 @@ def write_csv(rows: Iterable[Sequence], path: str | Path, header: tuple[str, ...
     :raises ValueError: Если строки данных имеют разную длину.
     """
 
-    # Опционально: создаем папки, если их нет (полезно перед записью)
+    # Опционально: создаем папки, если их нет 
     ensure_parent_dir(path)
 
     # Определяем ожидаемую длину строки (из заголовка или из первой строки данных)
     expected_len = len(header) if header is not None else (len(rows[0]) if rows else 0)
 
-    # Валидация: проверяем, что все строки одинаковой длины
+    # проверяем, что все строки одинаковой длины
     for i, row in enumerate(rows):
         if len(row) != expected_len:
             raise ValueError(f"Ошибка в строке {i}: длина {len(row)}, ожидалось {expected_len}.")
@@ -116,7 +116,7 @@ from pathlib import Path
 root_dir = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(root_dir))
 
-# Теперь импорты сработают
+
 from src.lab04.io_txt_csv import read_text, write_csv, ensure_parent_dir
 from src.lib.text import normalize, tokenize, top_n, count_freq
 import argparse
@@ -133,7 +133,7 @@ def generate_report(input_path: str | Path, output_path: str | Path, encoding: s
     tokens = tokenize(normal_text) # разбиваем на слова
     freq = count_freq(tokens)      # считаем частоту
 
-    # ВАЖНО: Сортируем ВСЕ слова для CSV (count ↓, слово ↑)
+    # Сортируем ВСЕ слова для CSV
     sorted_items = sorted(freq.items(), key=lambda x: (-x[1], x[0]))
     
     # Записываем в CSV (если текст пустой, запишется только заголовок)

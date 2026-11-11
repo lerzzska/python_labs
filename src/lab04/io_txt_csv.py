@@ -51,19 +51,19 @@ def write_csv(rows: Iterable[Sequence], path: str | Path, header: tuple[str, ...
     :raises ValueError: Если строки данных имеют разную длину.
     """
 
-    # Опционально: создаем папки, если их нет (полезно перед записью)
+    # создаем папки, если их нет 
     ensure_parent_dir(path)
 
     # Определяем ожидаемую длину строки (из заголовка или из первой строки данных)
     expected_len = len(header) if header is not None else (len(rows[0]) if rows else 0)
 
-    # Валидация: проверяем, что все строки одинаковой длины
+    # проверяем, что все строки одинаковой длины
     for i, row in enumerate(rows):
         if len(row) != expected_len:
             raise ValueError(f"Ошибка в строке {i}: длина {len(row)}, ожидалось {expected_len}.")
     p=Path(path)
 
-    # Открываем файл с newline="", чтобы избежать двойных переводов строк на Windows
+    # Открываем файл с newline=""
     with p.open("w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
         if header is not None:

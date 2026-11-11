@@ -25,7 +25,7 @@ def main():
     parser = argparse.ArgumentParser(description="CLI-утилита для конвертации данных (ЛР6)")
     subparsers = parser.add_subparsers(dest="command", required=True, help="Доступные команды")
 
-    # Фабрика для создания одинаковых подкоманд
+    # создание одинаковых подкоманд
     for cmd_name, cmd_help, target_func in [
         ("json2csv", "Конвертировать JSON в CSV", json_to_csv),
         ("csv2json", "Конвертировать CSV в JSON", csv_to_json),

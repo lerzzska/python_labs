@@ -2,7 +2,7 @@ import argparse
 import sys
 from pathlib import Path
 
-# Импорты из ЛР3 (предполагается, что функции лежат в src/lib/text.py)
+# Импорты из ЛР3 
 from src.lib.text import normalize, tokenize, count_freq, top_n
 
 def cmd_stats(args):
