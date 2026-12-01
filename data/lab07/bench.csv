@@ -1,20 +1,20 @@
 task,n,impl,seconds
-sort,1000,sorted,8e-05
-sort,1000,bubble_sort,0.0309
-sort,1000,insertion_sort,0.01377
-sort,1000,selection_sort,0.01553
-sort,10000,sorted,0.00152
-sort,10000,bubble_sort,3.61794
-sort,10000,insertion_sort,1.3166
-sort,10000,selection_sort,1.20489
-sort,100000,sorted,0.01687
+sort,1000,sorted,7e-05
+sort,1000,bubble_sort,0.02566
+sort,1000,insertion_sort,0.01133
+sort,1000,selection_sort,0.01053
+sort,10000,sorted,0.00123
+sort,10000,bubble_sort,2.78847
+sort,10000,insertion_sort,1.13196
+sort,10000,selection_sort,1.05601
+sort,100000,sorted,0.01411
 sort,100000,bubble_sort,>60
 sort,100000,insertion_sort,>60
 sort,100000,selection_sort,>60
-search,100000,linear_search,2.21898
-search,100000,binary_search (with sort),0.02911
-search,100000,binary_search (only),0.01157
-two_sum,1000,two_sum_brute,0.0
+search,100000,linear_search,1.91737
+search,100000,binary_search (with sort),0.02628
+search,100000,binary_search (only),0.01293
+two_sum,1000,two_sum_brute,1e-05
 two_sum,1000,two_sum_fast,0.0
 two_sum,10000,two_sum_brute,0.0
 two_sum,10000,two_sum_fast,0.0
