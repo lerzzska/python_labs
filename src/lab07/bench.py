@@ -13,7 +13,7 @@ def run_benchmarks():
 
     print("Запуск бенчмарков (пожалуйста, подождите)...")
 
-    # 1. Бенчмарк сортировок
+    # Бенчмарк сортировок
     for n in (1000, 10000, 100000):
         data = get_random_list(n)
         
@@ -24,7 +24,7 @@ def run_benchmarks():
         # Замеры наших сортировок
         for fn in (bubble_sort, insertion_sort, selection_sort):
             if n == 100000:
-                # ПРОПУСКАЕМ долгие сортировки на 100к
+                # пропускаем долгие сортировки на 100к
                 results.append(("sort", n, fn.__name__, ">60"))
                 print(f"  {fn.__name__} на n={n}: пропущено (заняло бы > 60 сек)")
             else:
@@ -32,7 +32,7 @@ def run_benchmarks():
                 results.append(("sort", n, fn.__name__, round(t, 5)))
                 print(f"  {fn.__name__} на n={n}: {t:.4f} сек")
 
-    # 2. Бенчмарк поиска
+    # Бенчмарк поиска
     n_search = 100000
     search_data = get_random_list(n_search)
     sorted_search_data = sorted(search_data)
@@ -46,7 +46,7 @@ def run_benchmarks():
     results.append(("search", n_search, "binary_search (with sort)", round(t_bin_sort + t_bin_search, 5)))
     results.append(("search", n_search, "binary_search (only)", round(t_bin_search, 5)))
 
-    # 3. Бенчмарк Two Sum
+    # Бенчмарк Two Sum
     for n in (1000, 10000):
         data = get_random_list(n)
         target = data[0] + data[1] # Гарантируем, что пара есть
@@ -74,3 +74,6 @@ if __name__ == "__main__":
     csv_path = "data/lab07/bench.csv"
     write_csv(data, csv_path, header=("task", "n", "impl", "seconds"))
     print(f"Данные сохранены в {csv_path}")
+
+
+# python -m src.lab07.bench

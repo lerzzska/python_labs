@@ -156,7 +156,7 @@ print("Все файлы успешно созданы в data/out/!")
 #
 - people.xlsx (результат CSV→XLSX)
 #
-![фото](/images/lab05/peoplexlsx.png)
+![фото](/images/lab05/peoplexlsx.png) 
 #
 - cities.xlsx 
 #

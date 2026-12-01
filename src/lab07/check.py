@@ -20,7 +20,7 @@ def check_search():
         nums = [random.randint(-20, 20) for _ in range(random.randint(0, 30))]
         x = random.randint(-20, 20)
         
-        # --- Тест линейного поиска ---
+        # Тест линейного поиска
         try:
             expected_linear = nums.index(x)
         except ValueError:
@@ -29,7 +29,7 @@ def check_search():
         res_linear = linear_search(nums, x)
         assert res_linear == expected_linear, f"linear_search ошибся на {nums} для {x}: {res_linear} != {expected_linear}"
         
-        # --- Тест бинарного поиска ---
+        # Тест бинарного поиска
         sorted_nums = sorted(nums)
         res_bin = binary_search(sorted_nums, x)
         
@@ -85,3 +85,5 @@ if __name__ == "__main__":
     check_two_sum(trials=n_trials)
     
     print(f"OK: {n_trials * 3 + 50 + n_trials} проверок пройдено без ошибок.")
+
+# python -m src.lab07.check
