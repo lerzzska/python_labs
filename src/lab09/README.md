@@ -1,16 +1,16 @@
 # ЛР9 — «База данных» на CSV: CRUD-функции над students.csv и CLI
 ---
-## A. Реализовать функции хранилища и CRUD (group.py)
+### A. Реализовать функции хранилища и CRUD (group.py)
 Модуль работает с CSV-файлом как с простейшей базой данных. Все изменяющие операции работают по единой схеме: **Загрузить в память → Изменить → Сохранить обратно в файл**.
 ### Импортируем из 8-й лабы
 - from src.lab08.models import STUDENT_FIELDS, student_from_dict, validate_student
 
 HEADER = STUDENT_FIELDS
 
-**HEADER** — это кортеж с названиями колонок. Мы используем его как при чтении, так и при записи, чтобы гарантировать, что структура файла не нарушится.
+**HEADER - это кортеж с названиями колонок. Мы используем его как при чтении, так и при записи, чтобы гарантировать, что структура файла не нарушится.**
 ---
-### Служебные функции
-`ensure_storage`
+## Служебные функции
+### `ensure_storage`
 ```python
 def ensure_storage(path: str | Path) -> None:
     '''Создаем CSV с заголовком, если файла нет'''
@@ -24,7 +24,7 @@ def ensure_storage(path: str | Path) -> None:
 - Проверяет, существует ли файл по указанному пути.
 - Если файла нет — создает все недостающие директории (parents=True) и записывает в файл только одну строку — заголовок (fio,birthdate,group,gpa).
 ---
-`load_students`
+### `load_students`
 ``` python
 def load_students(path: str | Path) -> list[dict]:
     '''Читаем и проверяем всех студентов из файла'''
@@ -46,7 +46,7 @@ def load_students(path: str | Path) -> list[dict]:
 - Строгая проверка заголовка: если кто-то переименовал колонки в CSV, функция выбросит ValueError.
 - Валидация строк: каждая строка прогоняется через student_from_dict из ЛР8. Если строка битая (например, неверная дата), программа выбросит ValueError с указанием номера строки, где произошла ошибка.
 ---
-`save_students`
+### `save_students`
 ```python
 def save_students(path: str | Path, students: list[dict]) -> None:
     '''Перезаписываем CSV с проверенными записями'''
@@ -64,7 +64,7 @@ def save_students(path: str | Path, students: list[dict]) -> None:
 - Записывает заголовок и все строки заново с помощью writerows.
 ---
 ## CRUD-операции
-`add_student (Create)`
+### `add_student (Create)`
 ```python
 def add_student(path: str | Path, student: dict) -> None:
     '''Добавляем студента без дубликатов по ФИО'''
@@ -81,7 +81,7 @@ def add_student(path: str | Path, student: dict) -> None:
 - Проверка на дубликаты: перебирает всех существующих студентов. Если ФИО совпадает, выбрасывает ValueError.
 - Если всё хорошо — добавляет в конец списка и перезаписывает файл.
 ---
-`list_students (Read)`
+### `list_students (Read)`
 ```python
 def list_students(path: str | Path, sort_by: str | None = None) -> list[dict]:
     '''Вернуть список студентов с необязательной сортировкой'''
@@ -98,7 +98,7 @@ def list_students(path: str | Path, sort_by: str | None = None) -> list[dict]:
 - Проверяет, что переданное поле для сортировки допустимо (fio или gpa).
 - Если нужно, сортирует через sorted(). Для gpa включен флаг reverse=True, чтобы отличники были вверху списка.
 ---
-`find_students (Read)`
+### `find_students (Read)`
 ```python
 def find_students(path: str | Path, substr: str) -> list[dict]:
     '''Найти по подстроке ФИО без учета регистра'''
@@ -109,7 +109,7 @@ def find_students(path: str | Path, substr: str) -> list[dict]:
 - Переводит искомую строку и ФИО студентов в нижний регистр (casefold() — более безопасный аналог lower()).
 - Возвращает список только тех записей, где искомая подстрока встречается в ФИО.
 ---
-`remove_student (Delete)`
+### `remove_student (Delete)`
 ```python 
 def remove_student(path: str | Path, fio: str) -> int:
     '''Удалить все записи с указанным ФИО, вернуть количество удалений'''
@@ -124,7 +124,7 @@ def remove_student(path: str | Path, fio: str) -> int:
 - Считает разницу (сколько было удалено).
 - Если что-то удалили — перезаписывает файл. Возвращает число удаленных записей.
 ---
-`update_student (Update)`
+### `update_student (Update)`
 ```python
 def update_student(path: str | Path, fio: str, **fields) -> bool:
     '''Обновить первую запись с указанным ФИО'''
@@ -293,22 +293,23 @@ def main():
 ---
 ## Примеры запуска
 ### Добавление (Create)
-**python -m src.lab09.cli_students add --fio "Иванов Иван" --birthdate "2007-10-10" --group "БИВТ-26-6-1" --gpa 4.3**
+- python -m src.lab09.cli_students add --fio "Иванов Иван" --birthdate "2007-10-10" --group "БИВТ-26-6-1" --gpa 4.3
 ![фото](/images/lab09/2.png)
+---
 ![фото](/images/lab09/3.png)
 ---
 ### Список с сортировкой (Read)
-**python -m src.lab09.cli_students list --sort gpa**
+- python -m src.lab09.cli_students list --sort gpa
 ---
 ### Поиск (Read)
-**python -m src.lab09.cli_students find --q "Иван"**
+- python -m src.lab09.cli_students find --q "Иван"
 ---
 ### Обновление (Update)
-**python -m src.lab09.cli_students update --fio "Иванов Иван" --gpa 5.0**
+- python -m src.lab09.cli_students update --fio "Иванов Иван" --gpa 5.0
 ---
 ###  Удаление (Delete)
-**python -m src.lab09.cli_students remove --fio "Иванов Иван"**
+- python -m src.lab09.cli_students remove --fio "Иванов Иван"
 ---
 ### Проверка ошибки (Валидация)
-**python -m src.lab09.cli_students add --fio "Петров" --birthdate "2007-10-10" --group "A" --gpa 10**
+- python -m src.lab09.cli_students add --fio "Петров" --birthdate "2007-10-10" --group "A" --gpa 10
 ![фото](/images/lab09/ошибка.png)
