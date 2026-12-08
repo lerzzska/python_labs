@@ -106,15 +106,17 @@ def student_from_dict(d):
         raise ValueError("Input data must be a dict")
         
     try:
-        # Извлекаем ровно нужные ключи
         rec = {key: d[key] for key in STUDENT_FIELDS}
     except KeyError as e:
         raise ValueError(f"Missing required field: {e.args[0]}")
     
-    # Приводим gpa к float (если это валидное число)
-    if isinstance(rec["gpa"], (int, float)) and not isinstance(rec["gpa"], bool):
-        rec["gpa"] = float(rec["gpa"])
-        
+    # Принудительно приводим gpa к float (даже если это строка из CSV)
+    if not isinstance(rec["gpa"], bool):
+        try:
+            rec["gpa"] = float(rec["gpa"])
+        except (ValueError, TypeError):
+            pass 
+            
     validate_student(rec)
     return rec
 

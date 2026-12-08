@@ -11,7 +11,6 @@ def bubble_sort(nums: list) -> list:
             if arr[j] > arr[j + 1]:
                 arr[j], arr[j + 1] = arr[j + 1], arr[j]
                 swapped = True
-        # Оптимизация - если обменов не было, список уже отсортирован
         if not swapped:
             break
     return arr
