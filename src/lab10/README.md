@@ -12,7 +12,7 @@ from collections import deque
 ## Стек (LIFO)
 Стек работает по принципу Last In, First Out (последним пришел, первым ушел). В Python его удобно реализовывать на базе обычного списка list, где вершина стека — это последний элемент.
 
-`**stack_push**`
+**`stack_push`**
 ```python 
 def stack_push(st: list, item) -> None:
     """Добавить элемент на вершину стека."""
@@ -20,7 +20,7 @@ def stack_push(st: list, item) -> None:
 ```
 - Добавляет элемент в конец списка. Операция append в Python занимает амортизированное O(1).
 ---
-`**stack_pop**`
+**`stack_pop`**
 ```python
 def stack_pop(st: list):
     """Снять верхний элемент и вернуть его."""
@@ -32,7 +32,7 @@ def stack_pop(st: list):
 
 - Если стек пуст, выбрасывает понятное исключение IndexError, а не системную ошибку.
 ---
-`**stack_peek**`
+**`stack_peek`**
 ```python
 def stack_peek(st: list):
     """Вернуть верхний элемент без удаления. Если пусто — None."""
@@ -42,7 +42,7 @@ def stack_peek(st: list):
 ```
 - Возвращает последний элемент (индекс [-1]), не удаляя его. Если стек пуст, возвращает None.
 ---
-`**stack_is_empty**`
+**`stack_is_empty`**
 ```python
 def stack_is_empty(st: list) -> bool:
     """Проверить, пуст ли стек."""
@@ -55,7 +55,7 @@ def stack_is_empty(st: list) -> bool:
 
 Очередь работает по принципу First In, First Out (первым пришел, первым ушел). Использование обычного list для неё неэффективно, так как удаление из начала pop(0) сдвигает все элементы (сложность O(n)). Поэтому мы используем deque.
 
-`**queue_enqueue**`
+**`queue_enqueue`**
 ```python 
 def queue_enqueue(q: deque, item) -> None:
     """Добавить элемент в конец очереди."""
@@ -63,7 +63,7 @@ def queue_enqueue(q: deque, item) -> None:
 ```
 - Добавляет элемент в конец очереди (правый край). Сложность O(1).
 ---
-`**queue_dequeue**`
+**`queue_dequeue`**
 ```python
 def queue_dequeue(q: deque):
     """Взять элемент из начала очереди."""
@@ -75,7 +75,7 @@ def queue_dequeue(q: deque):
 
 - Если очередь пуста, выбрасывает IndexError.
 ---
-`**queue_peek**`
+**`queue_peek`**
 ```python 
 def queue_peek(q: deque):
     """Вернуть первый элемент без удаления. Если пусто — None."""
@@ -85,7 +85,7 @@ def queue_peek(q: deque):
 ```
 - Возвращает первый элемент очереди (индекс [0]), не удаляя его.
 ---
-`**queue_is_empty**`
+**`queue_is_empty`**
 ```python
 def queue_is_empty(q: deque) -> bool:
     """Проверить, пуста ли очередь."""
@@ -123,7 +123,7 @@ def is_balanced(s: str) -> bool:
 ---
 ## B. Реализовать односвязный список (src/lab10/linked_list.py)
 Связный список — это структура, где каждый элемент (узел) хранит значение и ссылку на следующий элемент. В задании разрешено использовать класс только для узла Node.
-`**class Node**`
+**`class Node`**
 ```python
 class Node:
     """Узел односвязного списка."""
@@ -136,7 +136,7 @@ class Node:
 
 - value — значение элемента, next — ссылка на следующий узел (по умолчанию None).
 ---
-`**ll_from_list**`
+**`ll_from_list`**
 ```python
 def ll_from_list(values: list) -> Node | None:
     """Собрать связный список из обычного list."""
@@ -151,7 +151,7 @@ def ll_from_list(values: list) -> Node | None:
 ```
 - Создает цепочку узлов из обычного списка. Если список пуст, возвращает None. Сложность O(n).
 ---
-`**ll_to_list**`
+**`ll_to_list`**
 ```python 
 def ll_to_list(head: Node | None) -> list:
     """Преобразовать связный список в обычный list."""
@@ -164,7 +164,7 @@ def ll_to_list(head: Node | None) -> list:
 ```
 - Проходит по узлам от головы до конца и собирает их значения в обычный список.
 ---
-`**ll_length**`
+**`ll_length`**
 ```python 
 def ll_length(head: Node | None) -> int:
     """Вернуть количество узлов в списке."""
@@ -178,7 +178,7 @@ def ll_length(head: Node | None) -> int:
 - Считает количество узлов проходом по цепочке. Сложность O(n).
 
 ---
-`**ll_prepend**`
+**`ll_prepend`**
 ```python 
 def ll_prepend(head: Node | None, value) -> Node:
     """Добавить элемент в начало за O(1). Возвращает новую голову."""
@@ -186,7 +186,7 @@ def ll_prepend(head: Node | None, value) -> Node:
 ```
 - Создает новый узел и делает его ссылку на текущую голову. Возвращает новую голову. Операция занимает O(1).
 ---
-`**ll_append**`
+**`ll_append`**
 ```python 
 def ll_append(head: Node | None, value) -> Node:
     """Добавить элемент в конец (проход O(n)). Возвращает голову."""
@@ -202,7 +202,7 @@ def ll_append(head: Node | None, value) -> Node:
 - Добавляет узел в конец списка. Чтобы найти конец, приходится идти от головы (сложность O(n)).
 
 ---
-`**ll_insert**`
+**`ll_insert`**
 ```python 
 def ll_insert(head: Node | None, idx: int, value) -> Node:
     """Вставить элемент по индексу idx. Выбрасывает IndexError при выходе за границы."""
@@ -224,7 +224,7 @@ def ll_insert(head: Node | None, idx: int, value) -> Node:
 
 - Включает проверки границ: если индекс отрицательный или больше длины списка, выбрасывает IndexError.
 ---
-`**ll_remove**`
+**`ll_remove`**
 ```python 
 def ll_remove(head: Node | None, value) -> Node | None:
     """Удалить первое вхождение значения value. Возвращает новую голову."""
@@ -244,7 +244,7 @@ def ll_remove(head: Node | None, value) -> Node | None:
 
 - Если элемента нет, выбрасывает ValueError (аналогично list.remove()).
 ---
-`**ll_reverse**`
+**`ll_reverse`**
 ```python 
 def ll_reverse(head: Node | None) -> Node | None:
     """Развернуть список на месте (итеративно, через 3 ссылки)."""
@@ -261,7 +261,7 @@ def ll_reverse(head: Node | None) -> Node | None:
 
 - Использует три указателя: prev (предыдущий), cur (текущий), nxt (следующий). Сложность O(n) по времени и O(1) по памяти.
 ---
-`**ll_repr**`
+**`ll_repr`**
 ```python 
 def ll_repr(head: Node | None) -> str:
     """Строковое представление: [1] -> [2] -> [3] -> None"""
@@ -282,7 +282,7 @@ def ll_repr(head: Node | None) -> str:
 ## C. Бенчмарки (src/lab10/bench.py)
 
 Для проверки теории мы используем модуль timeit, чтобы замерить скорость операций на 10 000 и 100 000 элементов.
-`**run_benchmarks**`
+**`run_benchmarks`**
 ```python
 import timeit
 import csv
