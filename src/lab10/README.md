@@ -282,6 +282,7 @@ def ll_repr(head: Node | None) -> str:
 ## C. Бенчмарки (src/lab10/bench.py)
 
 Для проверки теории мы используем модуль timeit, чтобы замерить скорость операций на 10 000 и 100 000 элементов.
+
 **`run_benchmarks`**
 ```python
 import timeit
