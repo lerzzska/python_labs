@@ -168,7 +168,7 @@ from lab08.models import make_student, format_student
 
 - Импортируем CRUD-функции из group.py и функции форматирования из ЛР8.
 ---
-`Настройка главного парсера и общего аргумента --db`
+### `Настройка главного парсера и общего аргумента --db`
 ```python 
 def main():
     parser = argparse.ArgumentParser(description="База данных студентов (CSV).")
@@ -183,7 +183,7 @@ def main():
 - Добавляем глобальный параметр --db. По умолчанию он указывает на data/lab09/students.csv.
 - Создаем subparsers — это механизм, который позволяет делать подкоманды (как git commit или pip install).
 ---
-`Подкоманда add (Создание)`
+### `Подкоманда add (Создание)`
 ```python 
     # ADD
     p_add = subparsers.add_parser("add", help="Добавить студента")
@@ -196,7 +196,7 @@ def main():
 - Все четыре флага обязательны (required=True).
 - --gpa имеет type=float, чтобы argparse сам привел строку из консоли к числу с плавающей точкой.
 ---
-`Подкоманда list (Чтение)`
+### `Подкоманда list (Чтение)`
 ```python
     # LIST
     p_list = subparsers.add_parser("list", help="Показать всех студентов")
@@ -205,7 +205,7 @@ def main():
 - Добавляет команду list.
 - Флаг --sort ограничен списком choices. Если пользователь введет --sort email, программа выдаст ошибку.
 ---
-`Подкоманда find (Поиск)`
+### `Подкоманда find (Поиск)`
 ```python 
     # FIND
     p_find = subparsers.add_parser("find", help="Найти студента по ФИО")
@@ -213,7 +213,7 @@ def main():
 ```
 - Добавляет команду find с обязательным аргументом --q (подстрока для поиска).
 ---
-`Подкоманда remove (Удаление)`
+### `Подкоманда remove (Удаление)`
 ```python 
     # REMOVE
     p_remove = subparsers.add_parser("remove", help="Удалить студента")
@@ -221,7 +221,7 @@ def main():
 ```
 - Добавляет команду remove с обязательным ФИО для удаления.
 ---
-`Подкоманда update (Обновление)`
+### `Подкоманда update (Обновление)`
 ``` python 
     # UPDATE
     p_update = subparsers.add_parser("update", help="Обновить данные студента")
