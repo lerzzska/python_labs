@@ -294,6 +294,7 @@ def main():
 ## Примеры запуска
 ### Добавление (Create)
 - python -m src.lab09.cli_students add --fio "Иванов Иван" --birthdate "2007-10-10" --group "БИВТ-26-6-1" --gpa 4.3
+---
 ![фото](/images/lab09/2.png)
 ---
 ![фото](/images/lab09/3.png)
