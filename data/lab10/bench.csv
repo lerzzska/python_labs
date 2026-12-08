@@ -1,0 +1,5 @@
+operation,n,list_time,other_time,speedup
+list.pop(0) vs deque.popleft(),10000,0.11938,0.00036,327.43
+list.insert(0) vs ll_prepend,10000,0.01287,0.00206,6.24
+list.pop(0) vs deque.popleft(),100000,15.13156,0.00323,4677.74
+list.insert(0) vs ll_prepend,100000,0.99995,0.01988,50.29
